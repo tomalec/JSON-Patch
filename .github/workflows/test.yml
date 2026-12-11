@@ -20,6 +20,16 @@ jobs:
         with:
           node-version: 24
       - run: npm ci
+      # GitHub Pages serves the committed `index.html`; refresh its generated
+      # values (version, size, release dates) and fail if any is out of date
+      - run: npm run site
+      - name: Check the committed site matches a rebuild
+        run: |
+          if [ -n "$(git status --porcelain -- index.html)" ]; then
+            git diff -- index.html
+            echo "index.html is out of date: run \`npm run site\` and commit the result"
+            exit 1
+          fi
       - run: npm test
       - run: npx playwright install --with-deps
       # Builds `dist/` first, so a broken build fails here and not in `npm version`

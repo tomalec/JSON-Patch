@@ -55,6 +55,7 @@
         "test-core": "node --experimental-modules jasmine-run.mjs 'test/spec/{jsonPatchTestsSpec,coreSpec,validateSpec,prototypeSpec}.mjs'",
         "test-browser": "npm run build && playwright test",
         "test-dist": "jasmine test/spec/dist/distSpec.js",
+        "site": "node site/build.mjs",
         "bench": "npm run bench-core && npm run bench-duplex",
         "bench-core": "node test/spec/coreBenchmark.js",
         "bench-duplex": "node test/spec/coreBenchmark.js && node test/spec/duplexBenchmark.js"
